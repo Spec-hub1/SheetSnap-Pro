@@ -1,52 +1,42 @@
 # SheetSnap Pro 📊
 
-A lightweight Manifest V3 Chrome extension that detects HTML tables and repeating page lists/grids, allowing users to preview and export web data directly to clean UTF-8 CSV files.
+A Manifest V3 Chrome extension built with Vanilla JavaScript that detects HTML tables, CSS grids, and repeating DOM lists, letting users preview and export structured data into UTF-8 CSV files.
 
-## ✨ Features
+🔗 **[Install from the Chrome Web Store](https://google.com)**
 
-* **Automatic Table Detection:** Scans the active webpage for standard HTML `<table>` elements and exports selected tables to CSV.
-* **Smart List & Grid Scraping:** Automatically identifies repeating card layouts, product grids, and list items on modern web pages.
-* **Visual Highlighting:** Outlines detected lists on the page before scraping so you know exactly what data will be captured.
-* **Multi-Page Scraping (Pro):** Automatically clicks "Next" pagination buttons across traditional page reloads and Single Page Applications (React/Vue) to compile multi-page datasets.
-* **Clean UTF-8 CSV Downloads:** Formats extracted text with proper escaping and BOM encoding so files open cleanly in Excel and Google Sheets.
-* **Freemium & Trial Support:** Integrated with [ExtensionPay](https://extensionpay.com) for 30-day free trials, monthly subscriptions, and lifetime licenses.
+![SheetSnap Pro Demo](assets/demo.png)
+
+## ✨ Key Features
+
+* **Table & Grid Detection:** Scans the active tab for standard `<table>` elements as well as CSS Grid and ARIA grid layouts, showing row and column counts before download.
+* **Heuristic Card & List Scraper (Pro):** Identifies repeating items (such as search results, directories, and product listings) without manual CSS selectors, complete with on-page visual highlighting.
+* **Multi-Page Pagination Engine (Pro):** Automatically triggers "Next" controls across up to 20 pages—supporting both standard reloads and dynamic React/Vue updates—to merge datasets into one file.
+* **Excel-Ready UTF-8 CSV Export:** Escapes special characters and prepends a UTF-8 BOM (`\uFEFF`) so files open cleanly in Excel, Google Sheets, and Apple Numbers.
+* **Local-First & Freemium:** Runs locally in the browser with no external data uploads; includes a free tier (up to 25 rows per table) and a 30-day Pro trial powered by [ExtensionPay](https://extensionpay.com).
+
+## 🏗️ Architecture & Technical Highlights
+
+* **Manifest V3 Compliance:** Uses an event-driven service worker (`background.js`) and programmatic DOM injection via `chrome.scripting` rather than persistent background pages.
+* **Resilient DOM Grouping:** Uses sibling-similarity heuristics to detect repeating card containers even on sites with obfuscated utility classes.
+* **SPA & Page-Load Synchronization:** Combines `chrome.tabs.onUpdated` listeners with fallback timers to detect when asynchronous page transitions finish before scraping the next page.
 
 ## 🛠️ Tech Stack
 
-* **Manifest Version:** 3
-* **Core:** Vanilla JavaScript, HTML5, CSS3
-* **Chrome APIs:** `activeTab`, `scripting`, `storage`, `downloads`
-* **Payments:** ExtensionPay (`ExtPay.js`)
+* **Languages:** JavaScript (ES6+), HTML5, CSS3
+* **Platform:** Chrome Extensions API (Manifest V3)
+* **APIs:** `chrome.scripting`, `chrome.activeTab`, `chrome.downloads`, `chrome.storage`
+* **Licensing & Payments:** ExtensionPay (`ExtPay.js`)
 
-## 🚀 Local Installation (Developer Mode)
+## 🚀 Local Setup
 
-1. Clone or download this repository:
+1. Clone the repository:
    ```bash
-   git clone https://github.com
+   git clone https://github.com<your-username>/sheet-snap-pro.git
    ```
-2. Open Google Chrome and navigate to `chrome://extensions/`.
-3. Enable **Developer mode** using the toggle in the top-right corner.
-4. Click **Load unpacked** and select the project root folder containing `manifest.json`.
-5. Pin **SheetSnap Pro** to your toolbar and click the icon on any webpage to start scanning.
-
-## 📁 Project Structure
-
-```text
-sheet-snap-pro/
-├── manifest.json       # Extension configuration and permissions (MV3)
-├── popup.html          # Extension popup UI
-├── popup.js            # Table scanning, UI state, and trial/license checks
-├── background.js       # Service worker for multi-page scraping and CSV downloads
-├── ExtPay.js           # ExtensionPay library for subscription handling
-└── icons/              # Extension icons (16x16, 48x48, 128x128)
-```
-
-## 🔒 Permissions Explained
-
-* `activeTab` & `scripting`: Required to scan the current tab's DOM for tables and repeating lists when you click the extension.
-* `downloads`: Required to save generated `.csv` files directly to your computer.
-* `storage`: Stores user preferences and local trial/license state.
+2. Open Chrome and navigate to `chrome://extensions/`.
+3. Enable **Developer mode** in the top-right corner.
+4. Click **Load unpacked** and select the project directory.
 
 ## 📄 License
 
-Distributed under the MIT License. See `LICENSE` for more information.
+Distributed under the MIT License. See `LICENSE` for details.
