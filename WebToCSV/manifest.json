@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "SheetSnap Pro - Web Table & List to Excel CSV",
+  "version": "1.0.0",
+  "description": "Export webpage tables and repeating card lists to Excel CSV. Includes 30-day Pro trial.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["activeTab", "scripting", "storage", "downloads"],
+  "host_permissions": ["https://extensionpay.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+    "matches": ["https://extensionpay.com/*"],
+    "js": ["ExtPay.js"],
+    "run_at": "document_start"
+    }
+]
+}

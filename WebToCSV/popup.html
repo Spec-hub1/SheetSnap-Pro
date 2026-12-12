@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body { width: 320px; font-family: system-ui, -apple-system, sans-serif; padding: 14px; color: #1f2937; margin: 0; }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    h3 { margin: 0; font-size: 16px; }
+    .badge { font-size: 11px; padding: 3px 8px; border-radius: 99px; font-weight: 700; }
+    .badge-free { background: #e5e7eb; color: #374151; }
+    .badge-pro { background: #dcfce7; color: #166534; }
+    .section { border: 1px solid #e5e7eb; border-radius: 8px; padding: 10px; margin-bottom: 10px; background: #f9fafb; }
+    label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 5px; }
+    select, input { width: 100%; padding: 6px; border-radius: 6px; border: 1px solid #d1d5db; margin-bottom: 8px; box-sizing: border-box; font-size: 12px; }
+    button { width: 100%; padding: 9px; border: none; border-radius: 6px; font-weight: 600; font-size: 13px; cursor: pointer; margin-bottom: 6px; }
+    .btn-primary { background: #2563eb; color: #fff; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-pro { background: #7c3aed; color: #fff; }
+    .btn-pro:hover { background: #6d28d9; }
+    .btn-trial { background: #10b981; color: #fff; }
+    .btn-trial:hover { background: #059669; }
+    .pro-tag { background: #ede9fe; color: #6d28d9; font-size: 10px; padding: 2px 5px; border-radius: 4px; margin-left: 4px; }
+    .locked { opacity: 0.65; }
+    #status { font-size: 12px; margin-top: 6px; font-weight: 500; min-height: 16px; }
+    .footer-links { display: flex; justify-content: space-between; font-size: 11px; margin-top: 8px; }
+    .footer-links a { color: #2563eb; text-decoration: none; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h3>SheetSnap Exporter</h3>
+    <span id="planBadge" class="badge badge-free">FREE TIER</span>
+  </div>
+
+  <div class="header">
+  <div style="display: flex; align-items: center; gap: 8px;">
+    <img src="icons/icon48.png" alt="SheetSnap" width="22" height="22" style="border-radius: 4px;" />
+    <h3>SheetSnap Exporter</h3>
+  </div>
+  <span id="planBadge" class="badge badge-free">FREE TIER</span>
+</div>
+
+  <!-- FREE TIER: TABLE EXPORTER -->
+  <div class="section">
+    <label for="tableSelect">1. HTML Tables Found on Page</label>
+    <select id="tableSelect">
+      <option value="">Scanning page...</option>
+    </select>
+    <button id="exportTableBtn" class="btn-primary">Export Selected Table (CSV)</button>
+    <div style="font-size: 11px; color: #6b7280;" id="rowLimitNote">Free tier exports up to 25 rows per file.</div>
+  </div>
+
+  <!-- PRO TIER: SMART LISTS + MULTI-PAGE -->
+  <div class="section" id="proSection">
+    <label>2. Smart Card/List & Multi-Page <span class="pro-tag">PRO</span></label>
+    <div style="display: flex; gap: 6px; align-items: center; margin-bottom: 8px;">
+      <input type="number" id="maxPages" value="1" min="1" max="20" style="width: 65px; margin: 0;" title="Max pages to auto-click Next">
+      <span style="font-size: 12px;">Max pages (auto-click "Next")</span>
+    </div>
+    <div style="display: flex; gap: 6px;">
+      <button id="previewCardsBtn" style="background: #ede9fe; color: #5b21b6; width: 42%;">Preview</button>
+      <button id="exportSmartListBtn" class="btn-pro" style="width: 58%;">Export CSV</button>
+    </div>
+  </div>
+
+  <!-- TRIAL & UPGRADE CTA -->
+  <div id="upgradeBox">
+    <button id="startTrialBtn" class="btn-trial">Start 30-Day Free Pro Trial</button>
+    <button id="upgradeBtn" class="btn-primary" style="background:#111827;">Unlock Pro Lifetime / Monthly</button>
+  </div>
+
+  <div id="status"></div>
+
+  <div class="footer-links">
+    <a href="#" id="manageAccountLink">Manage Subscription / Restore</a>
+    <span id="trialInfo" style="color:#6b7280;"></span>
+  </div>
+
+  <script src="ExtPay.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
